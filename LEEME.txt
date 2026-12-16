@@ -1,0 +1,29 @@
+PERSPECTIVA n.º 01 · Unicaja Banca Privada — edición web
+==========================================================
+
+Web estática: no necesita base de datos, servidor de aplicaciones ni compilación.
+
+Contenido
+- index.html ........ la revista (portada, sumario y 11 artículos)
+- revista.json ...... copia de los textos (ya van incluidos dentro de index.html)
+- img/ .............. fotografías, retratos de autores y logo oficial
+- vercel.json ....... ajustes opcionales para alojarla en Vercel
+
+Cómo publicarla
+1. Subir la carpeta completa, sin cambiar nombres ni estructura, a cualquier
+   alojamiento web (servidor propio, CDN, Vercel, Netlify…).
+2. También se puede revisar en local: basta con abrir index.html con doble clic
+   (la carpeta img/ debe estar al lado).
+3. Se puede publicar en un subdominio (p. ej. perspectiva.dominio.es), en una
+   subcarpeta (p. ej. dominio.es/perspectiva/) o incrustarla en una página con un iframe:
+   <iframe src="https://RUTA/perspectiva/" style="width:100%;height:100vh;border:0" title="Perspectiva n.º 01"></iframe>
+
+Enlaces directos a cada artículo (se añaden a la dirección):
+#bienvenida  #trayectoria  #desorden  #contrastes  #eeuu  #ia  #nuevo-ciclo
+#emergentes  #salud  #pensiones  #planificar  · #sumario lleva al índice
+
+Recursos externos: solo la tipografía Manrope desde Google Fonts
+(fonts.googleapis.com / fonts.gstatic.com). Si la política del sitio no lo
+permite, se puede alojar la fuente en local; pídanlo a Editorial MIC.
+
+Producción: Editorial MIC
