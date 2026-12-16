@@ -1,32 +1,34 @@
-PERSPECTIVA n.º 01 · Unicaja Banca Privada — edición web
-==========================================================
+PERSPECTIVA n.º 01 · Unicaja Banca Privada — edición web (app)
+================================================================
 
-Web estática: no necesita base de datos, servidor de aplicaciones ni compilación.
+Web estática: no necesita base de datos ni compilación. Funciona en móvil y ordenador
+y también se puede revisar en local abriendo index.html con doble clic.
 
 Contenido
-- index.html ........ la revista (portada, sumario y 11 artículos)
-- revista.json ...... copia de los textos (ya van incluidos dentro de index.html)
-- img/ .............. fotografías, retratos de autores y logo oficial
-- vercel.json ....... ajustes opcionales para alojarla en Vercel
+- index.html ........ la app completa (textos incluidos)
+- bienvenida.html, salud.html… una página por artículo: es la dirección que se comparte
+                       (/salud, /eeuu…) y la que da a WhatsApp o al correo la foto y el título
+- og/ ............... imágenes de vista previa al compartir (1200 × 630 px)
+- img/ .............. fotografías, retratos y logo oficial
+- pdf/ .............. edición impresa en PDF (PROVISIONAL: sustituir por el PDF final para web)
+- revista.json ...... copia de seguridad de los textos
+- vercel.json ....... direcciones limpias (/salud) y caché de imágenes en Vercel
 
-Cómo publicarla
-1. Subir la carpeta completa, sin cambiar nombres ni estructura, a cualquier
-   alojamiento web (servidor propio, CDN, Vercel, Netlify…).
-2. También se puede revisar en local: basta con abrir index.html con doble clic
-   (la carpeta img/ debe estar al lado).
-3. Se puede publicar en un subdominio (p. ej. perspectiva.dominio.es), en una
-   subcarpeta (p. ej. dominio.es/perspectiva/) o incrustarla en una página con un iframe:
-   <iframe src="https://RUTA/perspectiva/" style="width:100%;height:100vh;border:0" title="Perspectiva n.º 01"></iframe>
+Pantallas: #inicio  #secciones  #buscar  #guardados  #numeros  #glosario
+Artículos: /bienvenida /trayectoria /desorden /contrastes /eeuu /ia /nuevo-ciclo
+           /emergentes /salud /pensiones /planificar
 
-Pantallas de la app: #inicio  #secciones  #buscar  #guardados
-(«Guardados» y el tamaño de letra se recuerdan en el navegador de cada lector).
+Ajustes (al principio del código de index.html, bloque «CONFIGURACIÓN»)
+- base: dirección pública. Si la revista cambia de dominio, cambiarla aquí y
+  en las páginas de artículo y en las etiquetas og: de index.html.
+- banquero: texto del botón y destino. PENDIENTE: el enlace que indique Unicaja
+  (ahora apunta a www.unicajabanco.es).
+- numeros: lista de números de la hemeroteca (para el n.º 02, añadir una línea).
+- analytics: false. Ponerlo en true solo con el visto bueno de Cumplimiento y
+  activar Web Analytics en el proyecto de Vercel (no usa cookies).
 
-Enlaces directos a cada artículo (se añaden a la dirección):
-#bienvenida  #trayectoria  #desorden  #contrastes  #eeuu  #ia  #nuevo-ciclo
-#emergentes  #salud  #pensiones  #planificar
+Glosario: definiciones orientativas de la redacción, pendientes de validar por Unicaja.
 
-Recursos externos: solo la tipografía Manrope desde Google Fonts
-(fonts.googleapis.com / fonts.gstatic.com). Si la política del sitio no lo
-permite, se puede alojar la fuente en local; pídanlo a Editorial MIC.
+Recursos externos: solo la tipografía Manrope desde Google Fonts.
 
 Producción: Editorial MIC

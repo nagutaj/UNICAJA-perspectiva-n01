@@ -8,6 +8,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Perspectiva">
 <title>Perspectiva n.º 01 · Unicaja Banca Privada</title>
 <meta name="claude:search" content="App de lectura de una revista de banca privada para móvil y ordenador: barra inferior con Inicio, Secciones, Buscar y Guardados, portada animada con un abanico y once artículos sobre economía, mercados, inversión y planificación patrimonial, con fotografías, gráficos que se animan al hacer scroll, lectura en voz alta, guardado de artículos y tamaño de letra ajustable. Estética editorial sobria en azul petróleo, azul grisáceo y lima con tipografía Manrope. También: e-magazine, revista online, publicación interactiva, flipbook web.">
+<meta name="description" content="Revista de Unicaja Banca Privada: análisis, perspectivas y planificación patrimonial para 2027.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Perspectiva · Unicaja Banca Privada">
+<meta property="og:title" content="Perspectiva n.º 01 · Unicaja Banca Privada"><meta property="og:description" content="El tiempo es tu activo, nosotros tu aliado. Once firmas sobre el mundo que viene, la inversión y el patrimonio.">
+<meta property="og:image" content="https://unicaja-perspectiva-n01.vercel.app/og/perspectiva.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://unicaja-perspectiva-n01.vercel.app/"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -25,10 +29,12 @@ img{display:block;max-width:100%}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--lima);outline-offset:3px}
 [hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--lima);color:var(--bp);padding:12px 18px;border-radius:22px;font-weight:600}.skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#app">Saltar al contenido</a>
 
 <style>
 #top{position:fixed;inset:0 0 auto 0;z-index:30;height:62px;display:flex;align-items:center;color:#fff;background:#003F58;transition:background .4s,box-shadow .4s}
@@ -66,7 +72,7 @@ button{font:inherit;color:inherit}
 #menu i{width:16px;height:10px;border-top:1.5px solid;border-bottom:1.5px solid;position:relative}#menu i::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1.5px solid}
 #menu:hover{background:var(--lima);color:var(--bp)}
 #prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--lima)}
-@media(max-width:640px){#logo img{height:22px}}
+@media(max-width:640px){#logo img{height:22px}#savetop{display:none!important}}
 </style>
 <header id="top"><div class="w">
 <button id="back" class="ib" aria-label="Volver" hidden><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg></button>
@@ -74,6 +80,7 @@ button{font:inherit;color:inherit}
 <b id="ttl" hidden></b>
 <nav id="tabs" aria-label="Secciones de la app"></nav>
 <button id="savetop" class="ib" aria-label="Guardar artículo" hidden><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg></button>
+<a id="bq" class="ib" href="#banquero" aria-label="Hablar con mi banquero"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></a>
 <a id="srch" class="ib" href="#buscar" aria-label="Buscar"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg></a>
 </div><div id="prog"></div></header>
 <nav id="tabbar" aria-label="Navegación principal"></nav>
@@ -100,6 +107,8 @@ button{font:inherit;color:inherit}
 <main id="app"><div style="height:100vh;background:#003F58"></div></main>
 
 <style>
+if(CFG.analytics){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const sc=document.createElement('script');sc.defer=true;sc.src='/_vercel/insights/script.js';document.head.appendChild(sc)}
+
 /* ---------- PORTADA ---------- */
 .cover{position:relative;min-height:100svh;background:var(--bp);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
 .cover .ph{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
@@ -337,6 +346,44 @@ svg.ch text{fill:currentColor;font-family:Manrope,sans-serif}
 .meta2{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--gris)}
 .meta2 span+span::before{content:"·";margin-right:10px}
 body.fs2 .body p{font-size:20px}body.fs3 .body p{font-size:23px;line-height:1.66}
+.aj .pre{margin:22px 0 10px}
+#aj-th button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.25;vertical-align:-3px;margin-right:6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--soft);border-radius:14px;padding:4px}
+.seg button{min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--bp);color:var(--lima)}
+.voces{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:240px;overflow:auto}
+.voces button{text-align:left;padding:12px 14px;min-height:56px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
+.voces button b{display:block;font-weight:600;font-size:15px}.voces button small{font-size:12px;color:var(--mute)}
+.voces button.on{border-color:var(--bp);background:var(--bp);color:#fff}.voces button.on small{color:var(--lima)}
+.aj .btn{color:var(--ink);background:transparent;cursor:pointer;margin-top:24px;gap:10px}.aj .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25}
+.cta{background:var(--lima);color:var(--bp);margin:clamp(40px,6vw,72px) calc(50% - 50vw) 0;padding:clamp(40px,6vw,72px) 0}
+.cta .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
+.cta h3{font-size:clamp(26px,3vw,40px);font-weight:300;border:0;padding:0;margin:0}.cta h3::before{display:none}
+.cta p{margin:10px 0 0;font-size:16px;max-width:52ch}
+.cta a{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:26px;background:var(--bp);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.cta a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25}
+@media(max-width:700px){.cta .w{grid-template-columns:minmax(0,1fr)}}
+.body .cta p{font-size:16px;line-height:1.5}
+button.gl{all:unset;cursor:pointer;border-bottom:1.5px dotted var(--teal);color:inherit}button.gl:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#tip{position:absolute;z-index:50;max-width:280px;background:var(--bp);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px rgba(0,30,40,.3);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+#tip.on{opacity:1;transform:none}#tip b{display:block;color:var(--lima);font-weight:600;font-size:16px;margin-bottom:2px}#tip small{display:block;margin-top:6px;color:var(--gris);font-size:12px}
+.fig .row,.circ figure,.dots span,svg.ch circle{cursor:pointer}
+.fig .row{transition:background .2s}.fig .row:hover,.fig .row.sel{background:rgba(30,109,133,.08)}.fig.dk .row:hover,.fig.dk .row.sel{background:rgba(255,255,255,.07)}
+.taphint{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-left:10px;font-weight:500;letter-spacing:0;text-transform:none}.fig.dk .taphint{color:var(--gris)}
+.issues{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.iss{background:var(--bp);color:#fff;display:flex;flex-direction:column}
+.iss .cv{position:relative;aspect-ratio:3/4;overflow:hidden}.iss .cv img{width:100%;height:100%;object-fit:cover}
+.iss .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,63,88,.95),rgba(0,63,88,.1) 55%)}
+.iss .cv div{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}.iss .cv b{display:block;font-size:44px;font-weight:300;line-height:1}.iss .cv span{color:var(--lima);font-size:15px}
+.iss .bt{display:grid;gap:8px;padding:18px 22px 22px}
+.iss .bt a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:24px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(230,240,163,.6)}
+.iss .bt a:first-child{background:var(--lima);color:var(--bp);border-color:var(--lima)}
+.iss .bt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25}
+.iss.soon{background:var(--soft);color:var(--ink);border:1px dashed var(--line);justify-content:center;align-items:center;text-align:center;padding:40px 24px;min-height:300px}
+.iss.soon b{font-size:44px;font-weight:300;display:block}.iss.soon p{color:var(--mute);margin:10px 0 0}
+.glo dt{font-weight:600;font-size:18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.glo dd{margin:6px 0 0;color:var(--ink);max-width:70ch}
+.gl-note a{display:inline!important;padding:0!important;border:0!important;color:var(--teal)}
+.glo .note,.gl-note{font-size:12.5px;color:var(--mute);margin-top:12px}
 .resume{position:relative;display:flex;align-items:center;gap:16px;background:var(--lima);color:var(--bp);text-decoration:none;padding:14px 18px;margin-top:-1px}
 .resume b{font-weight:600}.resume span{font-size:14px}.resume i{margin-left:auto;font-style:normal;font-weight:600}
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--deep);color:#fff;text-decoration:none;min-height:60vh}
@@ -363,7 +410,7 @@ footer p{margin:0 0 14px;max-width:80ch}
 </style>
 
 <footer id="foot"><div class="w">
-<div><img src="img/logo-ubp-blanco.png" alt="Unicaja Banca Privada" width="2046" height="266" style="height:30px;width:auto;max-width:none;margin-bottom:40px"><b>Perspec<br>tiva <span>01</span></b><p style="margin-top:20px">Unicaja Banca Privada · n.º 01 | 2027</p></div>
+<div><img src="img/logo-ubp-blanco.png" alt="Unicaja Banca Privada" width="2046" height="266" style="height:30px;width:auto;max-width:none;margin-bottom:40px"><b>Perspec<br>tiva <span>01</span></b><p style="margin-top:20px">Unicaja Banca Privada · n.º 01 | 2027</p><p><a href="#numeros">Todos los números</a> · <a href="#glosario">Glosario</a> · <a href="pdf/Perspectiva_n01.pdf" target="_blank" rel="noopener" download>Edición impresa (PDF)</a></p></div>
 <div>
 <p>La información contenida en esta publicación tiene exclusivamente carácter divulgativo y no constituye una recomendación de inversión ni asesoramiento financiero. Toda inversión conlleva riesgos, incluida la posible pérdida del capital invertido. Antes de adoptar cualquier decisión de inversión, el inversor debe valorar su situación personal, objetivos y perfil de riesgo, así como consultar la documentación legal aplicable y, en su caso, obtener asesoramiento profesional. Unicaja no se responsabiliza de las opiniones vertidas en cada artículo, que, en todo caso, son de exclusiva responsabilidad de su autor.</p>
 <p>Edita: Unicaja Banco, S.A., 2027 · www.unicajabanco.es · © Textos: sus autores · Fotografía: Archivo Editorial MIC / Magnific / Unsplash · Producción: Editorial MIC · D.L.: MA 2356-2026 · ISBN: 979-13-992778-6-9. Queda prohibida la reproducción total o parcial de esta publicación sin consentimiento expreso y por escrito de la entidad editora.</p>
@@ -396,12 +443,12 @@ ciclo:()=>`<div class="fig dk" data-cycle><div class="kick">La planificación pa
  <div class="cycle">${['Conocer.','Proyectar.','Decidir.','Revisar.'].map(w=>`<div>${w}</div>`).join('')}</div></div>`,
 pib:()=>{const W=560,H=300,y=v=>H-30-v/25*(H-70),X0=120,X1=W-120;
  const ln=(a,b,c,w)=>`<path class="dl" pathLength="1" d="M${X0} ${y(a)} L${X1} ${y(b)}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
- const dot=(x,v,c,k)=>`<circle class="pop" style="transition-delay:${k}s" cx="${x}" cy="${y(v)}" r="7" fill="${c}" stroke="#003F58" stroke-width="1"/>`;
+ const dot=(x,v,c,k,tp)=>`<circle class="pop" style="transition-delay:${k}s" cx="${x}" cy="${y(v)}" r="9" fill="${c}" stroke="#003F58" stroke-width="1" data-tip="${tp}"/>`;
  return`<div class="fig dk"><div class="kick">Peso en el PIB mundial · paridad de poder adquisitivo</div><h4>China sube, <em>EE. UU. cede</em></h4>
  <svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="EE. UU. pasa del 21,4 % en 1980 al 14,7 % en 2025; China, del 2,3 % a casi el 20 %">
  <line x1="${X0}" x2="${X0}" y1="20" y2="${H-30}" stroke="#B1C9D8" stroke-opacity=".4"/><line x1="${X1}" x2="${X1}" y1="20" y2="${H-30}" stroke="#B1C9D8" stroke-opacity=".4"/>
  <text x="${X0}" y="${H-6}" text-anchor="middle" font-size="15" opacity=".8">1980</text><text x="${X1}" y="${H-6}" text-anchor="middle" font-size="15" opacity=".8">2025</text>
- ${ln(21.4,14.7,'#FFFFFF',2.5)}${ln(2.3,20,'#E6F0A3',4)}${dot(X0,21.4,'#fff',0)}${dot(X1,14.7,'#fff',1.6)}${dot(X0,2.3,'#E6F0A3',.1)}${dot(X1,20,'#E6F0A3',1.7)}
+ ${ln(21.4,14.7,'#FFFFFF',2.5)}${ln(2.3,20,'#E6F0A3',4)}${dot(X0,21.4,'#fff',0,'EE. UU. · 1980: 21,4 %')}${dot(X1,14.7,'#fff',1.6,'EE. UU. · 2025: 14,7 %')}${dot(X0,2.3,'#E6F0A3',.1,'China · 1980: 2,3 %')}${dot(X1,20,'#E6F0A3',1.7,'China · 2025: casi el 20 %')}
  <text x="${X0-16}" y="${y(21.4)+8}" text-anchor="end" font-size="26" font-weight="300">21,4 %</text><text x="${X0-16}" y="${y(21.4)+26}" text-anchor="end" font-size="12" opacity=".75">EE. UU.</text>
  <text x="${X0-16}" y="${y(2.3)+8}" text-anchor="end" font-size="26" font-weight="300" fill="#E6F0A3" style="fill:#E6F0A3">2,3 %</text><text x="${X0-16}" y="${y(2.3)-18}" text-anchor="end" font-size="12" opacity=".75">China</text>
  <text x="${X1+16}" y="${y(20)+2}" font-size="26" font-weight="300" style="fill:#E6F0A3">≈20 %</text><text x="${X1+16}" y="${y(20)+20}" font-size="12" opacity=".75">China</text>
@@ -428,7 +475,7 @@ draghi:()=>`<div class="fig"><div class="kick">Los desafíos de Europa según Ma
  <div class="src">Fuente: declaraciones públicas de Mario Draghi, 2024-2026.</div></div>`,
 moviliza:()=>{const C=[['HASTA',800000,'Defensa','Programa ReArm Europe (objetivo 2030)','#E6F0A3'],['',750000,'Transformación energética y digital','NextGenerationEU','#D5F6D3'],['OBJETIVO',43000,'Tecnología','Ley Europea de Chips','#B1C9D8']];
  return`<div class="fig dk"><div class="kick">Inversión en autonomía estratégica</div><h4>Lo que Europa <em>moviliza</em></h4><p class="sub">Millones de euros. La superficie de cada círculo es proporcional a la cifra. HASTA: importe máximo que se plantea movilizar · MÁS DE: cifra mínima prevista · OBJETIVO: lo que se aspira a movilizar.</p>
- <div class="circ">${C.map(([q,v,h,s,c],i)=>{const d=Math.max(14,Math.round(Math.min(230,window.innerWidth*.26)*Math.sqrt(v/800000)));return`<figure><div class="c" style="width:${d}px;height:${d}px;background:${c};transition-delay:${i*.2}s"></div><figcaption><i>${q||'&nbsp;'}</i><b>${N(v)}</b>${h}<br><span style="opacity:.7">${s}</span></figcaption></figure>`}).join('')}</div>
+ <div class="circ">${C.map(([q,v,h,s,c],i)=>{const d=Math.max(14,Math.round(Math.min(230,window.innerWidth*.26)*Math.sqrt(v/800000)));return`<figure data-tip="${q?q.charAt(0)+q.slice(1).toLowerCase()+' ':''}${nf(v)} M€" data-tipb="${h} · ${s}"><div class="c" style="width:${d}px;height:${d}px;background:${c};transition-delay:${i*.2}s"></div><figcaption><i>${q||'&nbsp;'}</i><b>${N(v)}</b>${h}<br><span style="opacity:.7">${s}</span></figcaption></figure>`}).join('')}</div>
  <div style="margin-top:48px"><div class="pre">Gasto europeo en defensa · millones de euros (previsión de Morningstar)</div>
  <div class="wv">${bar('2025',380000,1100000,'unos '+N(380000),'b')}${bar('2035',1100000,1100000,'más de '+N(1100000))}</div></div>
  <div class="src">Fuente: Comisión Europea y Morningstar.</div></div>`},
@@ -492,8 +539,50 @@ const PLACE={
  planificar:[['preguntas','La distribución del patrimonio','before']]
 };
 
+/* ---------- CONFIGURACIÓN (editar aquí) ---------- */
+const CFG={
+ base:'https://unicaja-perspectiva-n01.vercel.app',   // dirección pública: se usa en «Compartir»
+ banquero:{texto:'Hablar con mi banquero',titulo:'¿Quieres comentar estas ideas con tu banquero?',
+  sub:'Tu banquero de Unicaja Banca Privada puede ayudarte a valorar cómo encajan en tu patrimonio.',
+  url:'https://www.unicajabanco.es'},                    // PENDIENTE: destino que indique Unicaja
+ numeros:[{n:'01',anio:'2027',portada:'img/portada-a.jpg',pdf:'pdf/Perspectiva_n01.pdf',peso:'7,5 MB',actual:true}],
+ analytics:false                                         // true solo con el visto bueno de Cumplimiento
+};
+const GLOS={
+ 'PER':'Relación entre el precio de una acción y el beneficio por acción de la empresa. Indica cuántas veces paga el inversor los beneficios anuales: cuanto más bajo, más barata se considera la valoración.',
+ 'facilidad de depósito':'Tipo de interés que el Banco Central Europeo paga a los bancos por el dinero que depositan en él a un día. Es la principal referencia de la política monetaria de la zona euro.',
+ 'tasa de dependencia':'Relación entre la población de 65 años o más y la población en edad de trabajar. Cuanto más alta, menos trabajadores hay por cada jubilado.',
+ 'paridad de poder adquisitivo':'Forma de comparar economías que corrige las diferencias de precios entre países, de modo que la misma cantidad de dinero compre lo mismo en todos ellos.',
+ 'inflación subyacente':'Inflación sin los precios más volátiles, como la energía y los alimentos no elaborados. Muestra la tendencia de fondo de los precios.',
+ 'renta fija':'Inversión en deuda —bonos, letras, obligaciones— que paga intereses en unas condiciones fijadas de antemano.',
+ 'renta variable':'Inversión en acciones, cuya rentabilidad depende de la evolución de las empresas y del mercado.',
+ 'diversificación':'Repartir la inversión entre activos, sectores, regiones o estilos distintos para reducir el riesgo del conjunto de la cartera.',
+ 'MSCI':'Proveedor de índices bursátiles de referencia, como el MSCI World (países desarrollados) o el MSCI Emerging Markets (países emergentes).',
+ 'beneficio por acción':'Beneficio neto de una empresa dividido entre su número de acciones.',
+ 'Reserva Federal':'Banco central de Estados Unidos. Fija los tipos de interés de referencia del dólar.',
+ 'BCE':'Banco Central Europeo, responsable de la política monetaria de la zona euro.',
+ 'volatilidad':'Medida de cuánto oscila el precio de un activo. A más volatilidad, más incertidumbre en el corto plazo.',
+ 'medio mandato':'Elecciones legislativas de EE. UU. que se celebran a mitad del mandato presidencial; renuevan toda la Cámara de Representantes y un tercio del Senado.',
+ 'NextGenerationEU':'Instrumento de recuperación de la Unión Europea aprobado tras la pandemia para financiar inversiones y reformas en los Estados miembros.',
+ 'autonomía estratégica':'Capacidad de la Unión Europea para actuar por sí misma en ámbitos críticos —energía, defensa, tecnología— reduciendo dependencias del exterior.',
+ 'biopsia líquida':'Análisis de una muestra de sangre que busca material genético de un tumor, sin necesidad de intervenir al paciente.',
+ 'planificación sucesoria':'Organizar en vida cómo se transmitirá el patrimonio, para proteger a la familia y anticipar costes y fiscalidad.',
+ 'Impuesto sobre Sucesiones':'Tributo que pagan los herederos por lo que reciben. En España está cedido a las comunidades autónomas, que fijan sus propias reducciones y bonificaciones.',
+ 'legítima':'Parte de la herencia que la ley reserva a determinados herederos, llamados forzosos, y de la que el testador no puede disponer libremente. Su alcance varía entre el derecho común y los derechos forales.',
+ 'testamento':'Documento en el que una persona establece cómo se repartirán sus bienes tras su fallecimiento.'
+};
+const GKEYS=Object.keys(GLOS).sort((a,b)=>b.length-a.length);
+const ALT={'bienvenida-1':'Pico de montaña rocoso entre nubes','contrastes-0':'Buques mercantes vistos desde el aire','contrastes-1':'Vista por satélite del estrecho de Ormuz','contrastes-2':'Bandera de la Unión Europea en la fachada de un edificio','contrastes-3':'Contenedores apilados en un puerto','desorden-0':'Fachada de cristal de un edificio institucional europeo','eeuu-0':'Rascacielos de Nueva York','eeuu-1':'Presa hidroeléctrica vista desde el aire','emergentes-0':'Calle comercial concurrida en una ciudad asiática','emergentes-1':'Técnicos trabajando en un laboratorio de electrónica','emergentes-2':'Templete de piedra con cúpula','emergentes-3':'Aerogenerador junto a un templete de piedra','ia-0':'Pasillo de un centro de datos','ia-1':'Programador frente a una pantalla con código','ia-2':'Interior de un ordenador cuántico','nuevo-ciclo-0':'Aerogeneradores en el campo','nuevo-ciclo-1':'Europa de noche vista desde el espacio','nuevo-ciclo-2':'Campo de paneles solares','pensiones-0':'Abuelo y nieta conversando en un parque','planificar-0':'Escalera entre muros de hormigón','planificar-1':'Reloj de arena','planificar-2':'Escalones de hormigón','salud-0':'Investigadora con guantes manipulando un tubo de ensayo','salud-1':'Tronco de árbol centenario','salud-2':'Equipo de cirujanos en un quirófano','trayectoria-0':'Reunión de trabajo con documentos y gráficos','trayectoria-1':'Mujer trabajando con un portátil','trayectoria-2':'Asesor y clienta conversando','bienvenida-0':'Cumbres de montaña al atardecer','desorden-0b':''};
+const altOf=f=>ALT[f.replace(/\.jpg$/,'')]||'';
+const shareURL=id=>{const h=location.hostname;const own=/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.test(h);return (own?location.origin+location.pathname.replace(/[^/]*$/,'').replace(/\/$/,''):CFG.base)+'/'+id};
+let glUsed=new Set();
+const gl=html=>html.split(/(<[^>]+>)/).map(seg=>{if(seg.startsWith('<'))return seg;
+ for(const k of GKEYS){if(glUsed.has(k))continue;const re=new RegExp('(^|[^\\wÁÉÍÓÚÑáéíóúñü])('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\wÁÉÍÓÚÑáéíóúñü])',/^[A-Z]{2,}$/.test(k)?'':'i');
+  const m=seg.match(re);if(m){glUsed.add(k);const at=m.index+m[1].length;seg=seg.slice(0,at)+`<button type="button" class="gl" data-g="${k}" aria-label="${m[2]}: ver definición">${m[2]}</button>`+seg.slice(at+m[2].length)}}
+ return seg}).join('');
+const cta=()=>`<section class="cta"><div class="w"><div><h3>${esc(CFG.banquero.titulo)}</h3><p>${esc(CFG.banquero.sub)}</p></div><a href="${esc(CFG.banquero.url)}" target="_blank" rel="noopener">${ico('chat')}${esc(CFG.banquero.texto)}</a></div></section>`;
 let R=[];
-const I={"home": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25\"/>", "grid": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z\"/>", "search": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z\"/>", "mark": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z\"/>", "play": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z\"/>", "pause": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.75 5.25v13.5m-7.5-13.5v13.5\"/>", "share": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z\"/>", "list": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z\"/>", "pen": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10\"/>", "compass": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941\"/>", "globe": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m20.893 13.393-1.135-1.135a2.252 2.252 0 0 1-.421-.585l-1.08-2.16a.414.414 0 0 0-.663-.107.827.827 0 0 1-.812.21l-1.273-.363a.89.89 0 0 0-.738 1.595l.587.39c.59.395.674 1.23.172 1.732l-.2.2c-.212.212-.33.498-.33.796v.41c0 .409-.11.809-.32 1.158l-1.315 2.191a2.11 2.11 0 0 1-1.81 1.025 1.055 1.055 0 0 1-1.055-1.055v-1.172c0-.92-.56-1.747-1.414-2.089l-.655-.261a2.25 2.25 0 0 1-1.383-2.46l.007-.042a2.25 2.25 0 0 1 .29-.787l.09-.15a2.25 2.25 0 0 1 2.37-1.048l1.178.236a1.125 1.125 0 0 0 1.302-.795l.208-.73a1.125 1.125 0 0 0-.578-1.315l-.665-.332-.091.091a2.25 2.25 0 0 1-1.591.659h-.18c-.249 0-.487.1-.662.274a.931.931 0 0 1-1.458-1.137l1.411-2.353a2.25 2.25 0 0 0 .286-.76m11.928 9.869A9 9 0 0 0 8.965 3.525m11.928 9.868A9 9 0 1 1 8.965 3.525\"/>", "chip": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z\"/>", "spark": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z\"/>", "tree": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z\"/>"};
+const I={"home": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25\"/>", "grid": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z\"/>", "search": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z\"/>", "mark": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z\"/>", "play": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z\"/>", "pause": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.75 5.25v13.5m-7.5-13.5v13.5\"/>", "share": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z\"/>", "list": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z\"/>", "pen": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10\"/>", "compass": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941\"/>", "globe": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m20.893 13.393-1.135-1.135a2.252 2.252 0 0 1-.421-.585l-1.08-2.16a.414.414 0 0 0-.663-.107.827.827 0 0 1-.812.21l-1.273-.363a.89.89 0 0 0-.738 1.595l.587.39c.59.395.674 1.23.172 1.732l-.2.2c-.212.212-.33.498-.33.796v.41c0 .409-.11.809-.32 1.158l-1.315 2.191a2.11 2.11 0 0 1-1.81 1.025 1.055 1.055 0 0 1-1.055-1.055v-1.172c0-.92-.56-1.747-1.414-2.089l-.655-.261a2.25 2.25 0 0 1-1.383-2.46l.007-.042a2.25 2.25 0 0 1 .29-.787l.09-.15a2.25 2.25 0 0 1 2.37-1.048l1.178.236a1.125 1.125 0 0 0 1.302-.795l.208-.73a1.125 1.125 0 0 0-.578-1.315l-.665-.332-.091.091a2.25 2.25 0 0 1-1.591.659h-.18c-.249 0-.487.1-.662.274a.931.931 0 0 1-1.458-1.137l1.411-2.353a2.25 2.25 0 0 0 .286-.76m11.928 9.869A9 9 0 0 0 8.965 3.525m11.928 9.868A9 9 0 1 1 8.965 3.525\"/>", "chip": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z\"/>", "spark": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z\"/>", "tree": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z\"/>", "chat": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155\"/>", "down": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3\"/>", "book": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25\"/>", "sun": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z\"/>", "moon": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z\"/>", "auto": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25\"/>", "arch": "<path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z\"/>"};
 const ico=(k,c='')=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${c}">${I[k]}</svg>`;
 const SECI={'Bienvenida':'pen','Trayectoria':'compass','El mundo que viene':'globe','Las transformaciones que marcan la inversión':'chip','Nuevas oportunidades':'spark','Patrimonio y futuro':'tree'};
 const PAG={bienvenida:6,trayectoria:10,desorden:16,contrastes:20,eeuu:30,ia:34,'nuevo-ciclo':38,emergentes:46,salud:52,pensiones:58,planificar:64};
@@ -506,6 +595,7 @@ const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');cle
 const words=a=>[a.lead,...a.body.map(p=>p.t||(p.items||[]).join(' '))].join(' ').split(/\s+/).length;
 const mins=a=>Math.max(1,Math.round(words(a)/220));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let tema=store.get('tema','auto');const applyTheme=()=>{if(tema==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=tema};applyTheme();
 let fs=store.get('letra',1);document.body.classList.add('fs'+fs);
 
 const idx=id=>R.findIndex(a=>a.id===id);
@@ -526,17 +616,23 @@ function home(){
  <a class="btn" href="#bienvenida">Leer la carta →</a></div><div class="pic rv"><img src="${img('bienvenida-0.jpg')}" alt="Cumbres de montaña al atardecer" loading="lazy"></div></div></section>
  <section class="band nums"><div class="w"><div class="kick">El número en cifras</div><h2>Cuatro datos para <em>entender 2027</em></h2>
  <div class="ngrid anim">${nums.map(([t,p,id,n,d,pr,s])=>`<a href="#${id}"><div class="big">${N(n,d,pr,s)}</div><p>${esc(p)}</p><small>${esc(plain(R[idx(id)].t))} →</small></a>`).join('')}</div></div></section>
+ ${cta()}
  <section class="band toc" id="sumario"><div class="w"><div class="intro"><h2>En este número</h2><span class="kick">Once firmas · cinco bloques</span></div>
  ${blocks.map(([b,l])=>`<div class="blk"><header><h3>${b}</h3><span>${l.length} ${l.length>1?'artículos':'artículo'}</span></header><div class="cards">${l.map(([a,i])=>`<a class="card rv" href="#${a.id}"><div class="im"><img src="${img(a.img[0])}" alt="" loading="lazy"><span class="n">${n2(i)}</span></div><h4>${rich(a.t)}</h4><p>${esc(a.au)}</p></a>`).join('')}</div></div>`).join('')}
- </div></section>`;
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="w"><div class="kick">Hemeroteca</div><h2 style="font-size:clamp(34px,5vw,60px);margin:12px 0 28px">Todos los <em>números</em></h2>${issuesHTML()}</div></section>`;
 }
+function issuesHTML(){return`<div class="issues">${CFG.numeros.map(x=>`<div class="iss"><div class="cv"><img src="${x.portada}" alt="" loading="lazy"><div><b>n.º ${x.n}</b><span>${x.anio}${x.actual?' · número actual':''}</span></div></div><div class="bt"><a href="#secciones">${ico('book')}Leer el número</a><a href="${x.pdf}" target="_blank" rel="noopener" download>${ico('down')}Descargar la edición impresa · PDF ${x.peso}</a></div></div>`).join('')}<div class="iss soon"><div><b>n.º ${String(+CFG.numeros[CFG.numeros.length-1].n+1).padStart(2,'0')}</b><p>Próximo número</p></div></div></div>`}
+function numeros(){app.innerHTML=`<section class="view"><div class="w"><h1>Números</h1><p class="hint">La revista de Unicaja Banca Privada, número a número. Cada uno se puede leer aquí o descargar en PDF.</p>${issuesHTML()}</div></section>`}
+function glosario(){app.innerHTML=`<section class="view"><div class="w"><h1>Glosario</h1><p class="hint">Términos que aparecen en este número. En los artículos van subrayados con puntos: tócalos para ver la definición.</p>
+ <dl class="glo">${Object.keys(GLOS).sort((a,b)=>a.localeCompare(b,'es')).map(k=>`<dt>${esc(k)}</dt><dd>${esc(GLOS[k])}</dd>`).join('')}</dl><p class="note">Definiciones orientativas de la redacción.</p></div></section>`}
 
 /* ---------- ARTÍCULO ---------- */
 /* ---------- SECCIONES ---------- */
 function secciones(){
- app.innerHTML=`<section class="view"><div class="w"><h1>Secciones</h1><p class="hint">${BLOQ.length} secciones · ${R.length} artículos · toca un artículo para leerlo</p>
+ app.innerHTML=`<section class="view"><div class="w"><h1>Secciones</h1><p class="hint">${BLOQ.length} secciones · ${R.length} artículos · <a href="#glosario">Glosario</a> · <a href="#numeros">Todos los números</a></p>
  <div class="secs">${BLOQ.map((b,bi)=>{const l=R.map((a,i)=>[a,i]).filter(([a])=>a.sec===b);return`<div class="sc rv ${bi%2?'':'dk2'}"><header><span class="ic">${ico(SECI[b])}</span><div><b>${b}</b><small>${l.length} ${l.length>1?'artículos':'artículo'}</small></div></header>
- ${l.map(([a,i])=>`<a href="#${a.id}"><img src="${img(a.img[0])}" alt="" loading="lazy"><span>${rich(a.t)}<small>${esc(a.au)} · Pág. ${PAG[a.id]} · ${mins(a)} min</small></span><i>→</i></a>`).join('')}</div>`}).join('')}</div></div></section>`;
+ ${l.map(([a,i])=>`<a href="#${a.id}"><img src="${img(a.img[0])}" alt="" loading="lazy"><span>${rich(a.t)}<small>${esc(a.au)} · ${mins(a)} min de lectura</small></span><i>→</i></a>`).join('')}</div>`}).join('')}</div></div></section>${cta()}`;
 }
 /* ---------- BUSCAR ---------- */
 let q='';
@@ -565,7 +661,7 @@ function guardados(){
 function article(i){
  const a=R[i],nx=R[(i+1)%R.length],pv=R[(i-1+R.length)%R.length];
  const pl=PLACE[a.id]||[];
- const used=new Set();
+ const used=new Set();glUsed=new Set();
  // cuerpo con gráficos, destacados e imágenes intercaladas
  const B=a.body.map(p=>({...p}));
  const html=[];const nb=B.length;
@@ -580,17 +676,17 @@ function article(i){
   if(rep){used.add(rep[0]);html.push(F[rep[0]]())}
   else if(p.k==='h')html.push(`<h3 class="rv" id="h-${k}">${rich(t)}</h3>`);
   else if(p.k==='list')html.push(`<ol class="fx rv">${p.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`);
-  else html.push(`<p class="rv">${rich(t)}</p>`);
+  else html.push(`<p class="rv">${gl(rich(t))}</p>`);
   pl.filter(([f,s,m])=>(!m)&&t.includes(s)&&!used.has(f)).forEach(([f])=>{used.add(f);html.push(F[f]())});
   pl.filter(([f,s,m])=>m==='after2'&&!used.has(f)&&k>0&&(B[k-1].t||'').includes(s)).forEach(([f])=>{used.add(f);html.push(F[f]())});
   if(lastOfPg[p.pg]===k&&qByPg[p.pg]){qByPg[p.pg].forEach(q=>html.push(`<div class="pq"><div class="w">${fanArt('#E6F0A3','#B1C9D8')}<blockquote>${esc(q.t)}</blockquote><cite>${esc(a.au)}</cite></div></div>`));delete qByPg[p.pg]}
-  const ii=imgAt.indexOf(k+1);if(ii>-1&&k+1<nb&&B[k+1].k!=='h'||ii>-1&&B[k+1]?.k==='h')html.push(`<figure class="fp ${ii%2?'':'c'}" style="margin-inline:calc(50% - 50vw)"><img src="${img(extra[ii])}" alt="" loading="lazy"></figure>`);
+  const ii=imgAt.indexOf(k+1);if(ii>-1&&k+1<nb&&B[k+1].k!=='h'||ii>-1&&B[k+1]?.k==='h')html.push(`<figure class="fp ${ii%2?'':'c'}" style="margin-inline:calc(50% - 50vw)"><img src="${img(extra[ii])}" alt="${esc(altOf(extra[ii]))}" loading="lazy"></figure>`);
  });
  pl.filter(([f])=>!used.has(f)).forEach(([f])=>html.push(F[f]()));
  Object.values(qByPg).flat().forEach(q=>html.push(`<div class="pq"><div class="w"><blockquote>${esc(q.t)}</blockquote></div></div>`));
  app.innerHTML=`<article>
  <section class="hero"><div class="txt"><div class="sec"><i>${n2(i)}</i>${esc(a.ant||a.sec)}</div><h1>${rich(a.t)}</h1>
- <div class="meta2"><span>Pág. ${PAG[a.id]}</span><span>${mins(a)} min de lectura</span></div>
+ <div class="meta2"><span>${mins(a)} min de lectura</span></div>
  <div class="by"><img src="${img(a.id+'-autor.jpg')}" alt=""><div><b>${esc(a.au)}</b><span>${esc(a.ca)}</span></div></div>
  <div class="acts" role="toolbar" aria-label="Acciones del artículo">
  <button id="a-play" type="button">${ico('play')}<span>Escuchar</span></button>
@@ -598,9 +694,10 @@ function article(i){
  <button id="a-share" type="button">${ico('share')}<span>Compartir</span></button>
  <button id="a-fs" type="button"><b class="aa">Aa</b><span>Lectura</span></button>
  <button id="a-toc" type="button">${ico('list')}<span>Índice</span></button></div></div>
- <div class="pic"><img src="${img(a.img[0])}" alt=""><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 A92 92 0 0 1 92 100"/><path d="M0 40 A60 60 0 0 1 60 100"/></svg></div></section>
+ <div class="pic"><img src="${img(a.img[0])}" alt="${esc(altOf(a.img[0]))}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 A92 92 0 0 1 92 100"/><path d="M0 40 A60 60 0 0 1 60 100"/></svg></div></section>
  <section class="lead"><div class="w">${a.leadh?`<h2>${esc(a.leadh)}</h2>`:''}<p class="${a.leadq?'q':''} rv">${esc(a.lead)}</p></div></section>
  <div class="body">${html.join('')}
+ ${cta()}
  <div class="by" style="color:var(--ink);border-top:1px solid var(--line);padding-top:28px;margin-top:48px"><img src="${img(a.id+'-autor.jpg')}" alt=""><div><b>${esc(a.au)}</b><span>${esc(a.ca)}</span></div></div>
  <nav class="pager"><a href="#${pv.id}">← ${esc(plain(pv.t)).slice(0,42)}…</a><a href="#secciones">Todas las secciones</a></nav></div>
  <a class="next" href="#${nx.id}"><div class="t"><span>${i===R.length-1?'Volver al inicio del número':'Siguiente · '+n2((i+1)%R.length)}</span><h2>${rich(nx.t)}</h2><p>${esc(nx.au)}</p><i>Seguir leyendo →</i></div><div class="im"><img src="${img(nx.img[0])}" alt="" loading="lazy"></div></a></article>`;
@@ -617,9 +714,9 @@ function article(i){
   // frases de menos de 220 caracteres: Chrome corta las locuciones largas
   const chunks=[];parts.forEach(t=>{while(t.length>220){const c=t.lastIndexOf(',',220);const k=c>60?c+1:220;chunks.push(t.slice(0,k));t=t.slice(k).trim()}if(t)chunks.push(t)});
   ss.cancel();reader.on=true;reader.i=0;reader.started=false;setPlay(true);
-  const voice=()=>{const vs=ss.getVoices();return vs.find(v=>v.lang==='es-ES'&&/m[oó]nica|jorge|google/i.test(v.name))||vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))};
+  const voice=()=>{const vs=ss.getVoices();const p=vs.find(v=>v.name===vozPref);if(p)return p;return vs.find(v=>v.lang==='es-ES'&&/m[oó]nica|jorge|google/i.test(v.name))||vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))};
   const next=()=>{if(!reader.on)return;if(reader.i>=chunks.length){reader.on=false;setPlay(false);return}
-   const u=new SpeechSynthesisUtterance(chunks[reader.i++]);u.lang='es-ES';const v=voice();if(v)u.voice=v;u.rate=1;
+   const u=new SpeechSynthesisUtterance(chunks[reader.i++]);u.lang='es-ES';const v=voice();if(v)u.voice=v;u.rate=velPref;
    u.onstart=()=>{reader.started=true};u.onend=next;
    u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;reader.on=false;setPlay(false);toast('Este navegador no permite la lectura en voz alta')};
    ss.speak(u)};
@@ -627,15 +724,29 @@ function article(i){
   setTimeout(()=>{if(reader.on&&!reader.started&&!ss.speaking){reader.on=false;ss.cancel();setPlay(false);toast('No se ha podido iniciar la voz. Prueba en Chrome o Safari, fuera de la vista previa')}},2500);
  });
  $('#a-save').addEventListener('click',()=>toggleSave(a.id));
- $('#a-share').addEventListener('click',async()=>{const data={title:plain(a.t)+' · Perspectiva',url:location.href};
+ $('#a-share').addEventListener('click',async()=>{const url=shareURL(a.id),data={title:plain(a.t)+' · Perspectiva',text:plain(a.t),url};
   try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(location.href);toast('Enlace copiado')}catch(_){toast(location.href)}});
- $('#a-fs').addEventListener('click',()=>{document.body.classList.remove('fs'+fs);fs=fs%3+1;document.body.classList.add('fs'+fs);store.set('letra',fs);toast(['Letra normal','Letra grande','Letra muy grande'][fs-1])});
+  try{await navigator.clipboard.writeText(url);toast('Enlace copiado')}catch(_){toast(url)}});
+ $('#a-fs').addEventListener('click',ajustes);
  const hs=$$('.body h3');if(!hs.length)$('#a-toc').hidden=true;
- $('#a-toc').addEventListener('click',()=>{$('#shl').innerHTML=hs.map((h,j)=>`<a href="#${a.id}" data-h="${h.id}"><i>${n2(j)}</i><span>${esc(h.textContent)}</span></a>`).join('');$('#sheet').hidden=false});
+ $('#a-toc').addEventListener('click',()=>{$('#sheet .sh-h b').textContent='En este artículo';$('#shl').innerHTML=hs.map((h,j)=>`<a href="#${a.id}" data-h="${h.id}"><i>${n2(j)}</i><span>${esc(h.textContent)}</span></a>`).join('');$('#sheet').hidden=false});
 }
 const reader={on:false,i:0,started:false};
+let vozPref=store.get('voz',''),velPref=store.get('velocidad',1);
+const esVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>(b.lang==='es-ES')-(a.lang==='es-ES')||a.name.localeCompare(b.name))}catch(_){return[]}};
+const PAIS={'es-ES':'España','es-MX':'México','es-US':'EE. UU.','es-AR':'Argentina','es-CO':'Colombia','es-CL':'Chile'};
+function ajustes(){
+ const vs=esVoices();
+ $('#sheet .sh-h b').textContent='Lectura';
+ $('#shl').innerHTML=`<div class="aj"><div class="pre">Tema</div><div class="seg" id="aj-th">${[['auto','Automático','auto'],['light','Claro','sun'],['dark','Oscuro','moon']].map(([v,t,k])=>`<button type="button" data-v="${v}" class="${tema===v?'on':''}">${ico(k)}${t}</button>`).join('')}</div>
+ <div class="pre">Tamaño de letra</div><div class="seg" id="aj-fs">${['A','A','A'].map((t,i)=>`<button type="button" data-v="${i+1}" class="${fs===i+1?'on':''}" style="font-size:${15+i*4}px">${t}</button>`).join('')}</div>
+ ${'speechSynthesis' in window?`<div class="pre">Voz</div>${vs.length?`<div class="voces" id="aj-voz">${vs.map(v=>`<button type="button" data-v="${esc(v.name)}" class="${(vozPref?vozPref===v.name:v===vs[0])?'on':''}"><b>${esc(v.name.replace(/\s*\(.*\)/,''))}</b><small>${esc(PAIS[v.lang]||v.lang)}</small></button>`).join('')}</div>`:'<p class="cap">Este dispositivo no tiene voces en español instaladas.</p>'}
+ <div class="pre">Velocidad</div><div class="seg" id="aj-vel">${[[.85,'Pausada'],[1,'Normal'],[1.15,'Ágil']].map(([v,t])=>`<button type="button" data-v="${v}" class="${velPref==v?'on':''}">${t}</button>`).join('')}</div>
+ <button type="button" class="btn" id="aj-test">${ico('play')} Probar la voz</button>`:''}</div>`;
+ $('#sheet').hidden=false;
+}
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+const probar=()=>{try{const ss=speechSynthesis;ss.cancel();reader.on=false;setPlay(false);const u=new SpeechSynthesisUtterance('Bienvenido a Perspectiva, la revista de Unicaja Banca Privada.');u.lang='es-ES';const v=ss.getVoices().find(v=>v.name===vozPref)||esVoices()[0];if(v)u.voice=v;u.rate=velPref;u.onerror=ev=>{if(ev.error!=='interrupted'&&ev.error!=='canceled')toast('Este navegador no permite la lectura en voz alta')};ss.speak(u)}catch(_){toast('Este navegador no permite la lectura en voz alta')}};
 const setPlay=on=>{const b=$('#a-play');if(!b)return;b.classList.toggle('on',on);b.innerHTML=ico(on?'pause':'play')+`<span>${on?'Parar':'Escuchar'}</span>`};
 const syncSave=id=>{const b=$('#a-save');if(b){b.classList.toggle('on',isSaved(id));b.querySelector('span').textContent=isSaved(id)?'Guardado':'Guardar'}$('#savetop').classList.toggle('on',isSaved(id))};
 
@@ -657,10 +768,10 @@ function route(){
  const i=idx(h);
  try{reader.on=false;speechSynthesis.cancel()}catch(_){}
  $('#sheet').hidden=true;
- const views={secciones,buscar,guardados};
+ const views={secciones,buscar,guardados,numeros,glosario};
  let tab='inicio',title='';
  if(i>-1){article(i);tab='';title=R[i].ant||R[i].sec;document.title=plain(R[i].t)+' · Perspectiva'}
- else if(views[h]){views[h]();tab=h;title=TABS.find(t=>t[0]===h)[1];document.title=title+' · Perspectiva'}
+ else if(views[h]){views[h]();tab=h;title=(TABS.find(t=>t[0]===h)||[0,{numeros:'Números',glosario:'Glosario'}[h]])[1];document.title=title+' · Perspectiva'}
  else{home();document.title='Perspectiva n.º 01 · Unicaja Banca Privada'}
  if(h==='sumario'){location.replace('#secciones');return}
  scrollTo(0,0);
@@ -669,15 +780,39 @@ function route(){
  $('#logo').hidden=sub&&innerWidth<900;
  $('#savetop').hidden=i<0;if(i>-1)syncSave(R[i].id);
  $('#srch').hidden=h==='buscar';
- $$('#tabs a,#tabbar a').forEach(a=>a.classList.toggle('act',a.dataset.t===tab));
+ $$('#tabs a,#tabbar a').forEach(a=>{a.classList.toggle('act',a.dataset.t===tab);a.toggleAttribute('aria-current',a.dataset.t===tab)});
+ $$('.fig').forEach(f=>{if(f.querySelector('.row,.circ,.dots,svg.ch circle')&&!f.querySelector('.taphint')){const k=f.querySelector('.kick');if(k)k.insertAdjacentHTML('beforeend','<span class="taphint">· Toca los datos</span>')}});
+ if(CFG.analytics&&window.va)window.va('pageview',{route:'/'+h,path:'/'+h});
  wire();onScroll();
 }
 const setDrawer=()=>{};
+$('#bq').href=CFG.banquero.url;$('#bq').target='_blank';$('#bq').rel='noopener';$('#bq').setAttribute('aria-label',CFG.banquero.texto);
+const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','status');document.body.appendChild(tip);
+const hideTip=()=>{tip.classList.remove('on');$$('.row.sel').forEach(r=>r.classList.remove('sel'))};
+const showTip=(el,title,body)=>{const f=el.closest('.fig');const src=f&&f.querySelector('.src');let so='';if(src){const t=src.textContent;const i=t.search(/Fuente/);so=(i>-1?t.slice(i):t).trim();if(so.length>140)so=so.slice(0,138)+'…'}
+ tip.innerHTML=`<b>${esc(title)}</b>${body?esc(body):''}${so?`<small>${esc(so)}</small>`:''}`;tip.classList.add('on');
+ const r=el.getBoundingClientRect(),tw=Math.min(280,innerWidth-24);let x=r.left+r.width/2-tw/2;x=Math.max(12,Math.min(x,innerWidth-tw-12));
+ tip.style.width=tw+'px';tip.style.left=x+'px';const th=tip.offsetHeight;let y=r.top+scrollY-th-10;if(r.top-th-10<70)y=r.bottom+scrollY+10;tip.style.top=y+'px'};
+document.addEventListener('click',e=>{
+ const g=e.target.closest('button.gl');if(g){e.preventDefault();$('#sheet .sh-h b').textContent=g.dataset.g;$('#shl').innerHTML=`<p style="font-size:17px;line-height:1.6;margin:18px 0 0">${esc(GLOS[g.dataset.g])}</p><p class="gl-note">Definición orientativa de la redacción · <a href="#glosario">Ver todo el glosario</a></p>`;$('#sheet').hidden=false;return}
+ const t=e.target.closest('.fig .row,.dots span,[data-tip]');
+ if(!t){hideTip();return}
+ hideTip();
+ if(t.matches('.row')){t.classList.add('sel');showTip(t,t.querySelector('.lb').textContent.trim(),t.querySelector('.v').textContent.trim())}
+ else if(t.matches('.dots span')){const i=[...t.parentNode.children].indexOf(t);showTip(t,i<14?'Uno de los 14 Estados':'Uno de los 13 Estados restantes',i<14?'La eólica y la solar ya superan a los fósiles':'Los fósiles aún pesan más que la eólica y la solar')}
+ else showTip(t,t.dataset.tip,t.dataset.tipb||'');
+});
+addEventListener('scroll',()=>{if(tip.classList.contains('on'))hideTip()},{passive:true});
 const tabsHtml=TABS.map(([h,t,k])=>`<a href="#${h}" data-t="${h}">${ico(k)}<span>${t}</span></a>`).join('');
 $('#tabs').innerHTML=tabsHtml;$('#tabbar').innerHTML=tabsHtml;
 $('#back').addEventListener('click',()=>{if(nav>1)history.back();else location.hash='inicio'});
 $('#savetop').addEventListener('click',()=>{const i=idx(location.hash.slice(1));if(i>-1)toggleSave(R[i].id)});
-$('#sheet').addEventListener('click',e=>{const l=e.target.closest('[data-h]');if(l){e.preventDefault();$('#sheet').hidden=true;document.getElementById(l.dataset.h).scrollIntoView({behavior:RM?'auto':'smooth'});return}if(e.target.closest('.sh-bg,#shx'))$('#sheet').hidden=true});
+$('#sheet').addEventListener('click',e=>{
+ const tb=e.target.closest('#aj-th button');if(tb){tema=tb.dataset.v;store.set('tema',tema);applyTheme();$$('#aj-th button').forEach(x=>x.classList.toggle('on',x===tb));return}
+ const fb=e.target.closest('#aj-fs button');if(fb){document.body.classList.remove('fs'+fs);fs=+fb.dataset.v;document.body.classList.add('fs'+fs);store.set('letra',fs);$$('#aj-fs button').forEach(x=>x.classList.toggle('on',x===fb));return}
+ const vb=e.target.closest('#aj-voz button');if(vb){vozPref=vb.dataset.v;store.set('voz',vozPref);$$('#aj-voz button').forEach(x=>x.classList.toggle('on',x===vb));probar();return}
+ const sb=e.target.closest('#aj-vel button');if(sb){velPref=+sb.dataset.v;store.set('velocidad',velPref);$$('#aj-vel button').forEach(x=>x.classList.toggle('on',x===sb));probar();return}
+ if(e.target.closest('#aj-test')){probar();return}const l=e.target.closest('[data-h]');if(l){e.preventDefault();$('#sheet').hidden=true;document.getElementById(l.dataset.h).scrollIntoView({behavior:RM?'auto':'smooth'});return}if(e.target.closest('.sh-bg,#shx,a[href^="#"]'))$('#sheet').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true;const i=idx(location.hash.slice(1));if(i<0||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')location.hash=R[(i+1)%R.length].id;if(e.key==='ArrowLeft')location.hash=R[(i-1+R.length)%R.length].id});
 function onScroll(){const d=document.documentElement,y=d.scrollTop;reveal();prog.style.width=(y/Math.max(1,d.scrollHeight-d.clientHeight)*100)+'%';top.classList.toggle('solid',y>innerHeight*.6);par()}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',reveal);
