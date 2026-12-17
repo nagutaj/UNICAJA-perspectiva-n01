@@ -119,6 +119,9 @@ if(CFG.analytics){window.va=window.va||function(){(window.vaq=window.vaq||[]).pu
 .cover .ph img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-out both}
 .cover .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,63,88,.96) 0%,rgba(0,63,88,.86) 38%,rgba(0,63,88,.35) 70%,rgba(4,42,45,.25) 100%),linear-gradient(0deg,rgba(0,40,56,.85),transparent 45%)}
 @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.cover .veil{position:absolute;inset:0;z-index:1;background:var(--bp);opacity:0;animation:veil 1.8s 3s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+@keyframes veil{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cover .veil{opacity:1}}
 .cover .in{position:relative;z-index:3;width:100%;padding-bottom:clamp(44px,10vh,110px)}
 .cover h1{font-size:clamp(48px,14.5vw,220px);line-height:.88;letter-spacing:-.045em;animation:up 1.4s .25s var(--e) both}
 .cover .claim{font-size:clamp(22px,2.6vw,34px);font-weight:300;line-height:1.2;margin:28px 0 0;animation:up 1.4s .55s var(--e) both}
@@ -611,7 +614,7 @@ function home(){
  const fan=`<svg id="fan" viewBox="0 0 600 600" aria-hidden="true"><g>${[[0,24,'#B1C9D8',.55],[26,46,'#ffffff',.18],[48,64,'#E6F0A3',.92],[66,78,'#D5F6D3',.55],[80,90,'#1E6D85',.8]].map(([a,b,c,o],i)=>{const P=t=>[600-560*Math.cos((t)*Math.PI/180),600-560*Math.sin((t)*Math.PI/180)];const[x1,y1]=P(a),[x2,y2]=P(b);return`<path class="p" d="M600 600 L${x1} ${y1} A560 560 0 0 1 ${x2} ${y2}Z" fill="${c}" fill-opacity="${o}" style="animation-delay:${.5+i*.16}s"/>`}).join('')}<path class="arc" d="M14 600 A586 586 0 0 1 600 14"/><path class="arc" d="M370 600 A230 230 0 0 1 600 370" style="animation-delay:1.6s"/></g></svg>`;
  const nums=[['+14,1 %','Rentabilidad media del S&P 500 seis meses después de las elecciones de medio mandato','eeuu',14.1,1,'+',' %'],['800.000','millones de euros que Europa se plantea movilizar en defensa con ReArm Europe','nuevo-ciclo',800000,0,'',''],['2.100 M','personas tendrán más de 60 años en 2050, casi el doble que hoy','salud',2100,0,'',' M'],['198 %','del PIB en activos para la jubilación en Dinamarca, frente al 11,5 % de España','pensiones',198,0,'',' %']];
  const blocks=BLOQ.map(b=>[b,R.map((a,i)=>[a,i]).filter(([a])=>a.sec===b)]).filter(([,l])=>l.length);
- app.innerHTML=`<section class="cover"><div class="ph"><img ${src('portada-a.jpg')} alt=""><img ${src('portada-b.jpg')} alt=""></div>${fan}
+ app.innerHTML=`<section class="cover"><div class="ph"><img ${src('portada-a.jpg')} alt=""><img ${src('portada-b.jpg')} alt=""></div><div class="veil"></div>${fan}
  <div class="w in"><h1>Perspectiva</h1><p class="claim">el tiempo es tu activo<br><b>nosotros tu aliado</b></p>
  <div class="meta"><span>n.º 01 | 2027 · Unicaja Banca Privada</span><a href="#secciones">Ver las secciones →</a></div></div></section>
  ${(()=>{const u=idx(store.get('ultimo',''));return u>-1?`<a class="resume" href="#${R[u].id}"><span>Seguir leyendo</span><b>${esc(plain(R[u].t))}</b><i>→</i></a>`:''})()}
