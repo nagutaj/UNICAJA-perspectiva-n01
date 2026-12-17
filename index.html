@@ -607,6 +607,8 @@ let fs=store.get('letra',1);document.body.classList.add('fs'+fs);
 
 const idx=id=>R.findIndex(a=>a.id===id);
 const img=f=>'img/'+f;
+// si falta la versión ligera (-m) de una foto, se usa la grande
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);
 const src=(f,sz='(max-width:860px) 100vw, 50vw')=>/^[a-z-]+-\d\.jpg$/.test(f)?`src="${img(f)}" srcset="${img(f.replace(/\.jpg$/,'-m.jpg'))} 960w, ${img(f)} 1920w" sizes="${sz}"`:`src="${img(f)}"`;
 
 /* ---------- PORTADA ---------- */
