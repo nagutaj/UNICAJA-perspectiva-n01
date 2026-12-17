@@ -12,9 +12,13 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Perspectiva · Unicaja Banca Privada">
 <meta property="og:title" content="Perspectiva n.º 01 · Unicaja Banca Privada"><meta property="og:description" content="El tiempo es tu activo, nosotros tu aliado. Once firmas sobre el mundo que viene, la inversión y el patrimonio.">
 <meta property="og:image" content="https://unicaja-perspectiva-n01.vercel.app/og/perspectiva.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://unicaja-perspectiva-n01.vercel.app/"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Manrope-Light.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Manrope-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/Manrope-Light.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Manrope-Regular.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Manrope-Medium.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Manrope-SemiBold.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Manrope-Bold.woff2) format('woff2')}
 :root{color-scheme:light dark;--bp:#003F58;--bp2:#004660;--deep:#042A2D;--teal:#1E6D85;--gris:#B1C9D8;--pale:#EDF5FB;--lima:#E6F0A3;--menta:#D5F6D3;
 --paper:light-dark(#fff,#04252F);--ink:light-dark(#003F58,#E4EEF3);--soft:light-dark(#EDF5FB,#063241);--mute:light-dark(#4F7385,#9FB9C6);--line:light-dark(#B1C9D8,#1B4A5C);--e:cubic-bezier(.2,.7,.1,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -545,7 +549,7 @@ const CFG={
  banquero:{texto:'Hablar con mi banquero',titulo:'¿Quieres comentar estas ideas con tu banquero?',
   sub:'Tu banquero de Unicaja Banca Privada puede ayudarte a valorar cómo encajan en tu patrimonio.',
   url:'https://www.unicajabanco.es'},                    // PENDIENTE: destino que indique Unicaja
- numeros:[{n:'01',anio:'2027',portada:'img/portada-a.jpg',pdf:'pdf/Perspectiva_n01.pdf',peso:'7,5 MB',actual:true}],
+ numeros:[{n:'01',anio:'2027',portada:'img/portada-a.jpg',pdf:'pdf/Perspectiva_n01.pdf',peso:'17,5 MB',actual:true}],
  analytics:false                                         // true solo con el visto bueno de Cumplimiento
 };
 const GLOS={
@@ -600,25 +604,26 @@ let fs=store.get('letra',1);document.body.classList.add('fs'+fs);
 
 const idx=id=>R.findIndex(a=>a.id===id);
 const img=f=>'img/'+f;
+const src=(f,sz='(max-width:860px) 100vw, 50vw')=>/^[a-z-]+-\d\.jpg$/.test(f)?`src="${img(f)}" srcset="${img(f.replace(/\.jpg$/,'-m.jpg'))} 960w, ${img(f)} 1920w" sizes="${sz}"`:`src="${img(f)}"`;
 
 /* ---------- PORTADA ---------- */
 function home(){
  const fan=`<svg id="fan" viewBox="0 0 600 600" aria-hidden="true"><g>${[[0,24,'#B1C9D8',.55],[26,46,'#ffffff',.18],[48,64,'#E6F0A3',.92],[66,78,'#D5F6D3',.55],[80,90,'#1E6D85',.8]].map(([a,b,c,o],i)=>{const P=t=>[600-560*Math.cos((t)*Math.PI/180),600-560*Math.sin((t)*Math.PI/180)];const[x1,y1]=P(a),[x2,y2]=P(b);return`<path class="p" d="M600 600 L${x1} ${y1} A560 560 0 0 1 ${x2} ${y2}Z" fill="${c}" fill-opacity="${o}" style="animation-delay:${.5+i*.16}s"/>`}).join('')}<path class="arc" d="M14 600 A586 586 0 0 1 600 14"/><path class="arc" d="M370 600 A230 230 0 0 1 600 370" style="animation-delay:1.6s"/></g></svg>`;
  const nums=[['+14,1 %','Rentabilidad media del S&P 500 seis meses después de las elecciones de medio mandato','eeuu',14.1,1,'+',' %'],['800.000','millones de euros que Europa se plantea movilizar en defensa con ReArm Europe','nuevo-ciclo',800000,0,'',''],['2.100 M','personas tendrán más de 60 años en 2050, casi el doble que hoy','salud',2100,0,'',' M'],['198 %','del PIB en activos para la jubilación en Dinamarca, frente al 11,5 % de España','pensiones',198,0,'',' %']];
  const blocks=BLOQ.map(b=>[b,R.map((a,i)=>[a,i]).filter(([a])=>a.sec===b)]).filter(([,l])=>l.length);
- app.innerHTML=`<section class="cover"><div class="ph"><img src="${img('portada-a.jpg')}" alt=""><img src="${img('portada-b.jpg')}" alt=""></div>${fan}
+ app.innerHTML=`<section class="cover"><div class="ph"><img ${src('portada-a.jpg')} alt=""><img ${src('portada-b.jpg')} alt=""></div>${fan}
  <div class="w in"><h1>Perspectiva</h1><p class="claim">el tiempo es tu activo<br><b>nosotros tu aliado</b></p>
  <div class="meta"><span>n.º 01 | 2027 · Unicaja Banca Privada</span><a href="#secciones">Ver las secciones →</a></div></div></section>
  ${(()=>{const u=idx(store.get('ultimo',''));return u>-1?`<a class="resume" href="#${R[u].id}"><span>Seguir leyendo</span><b>${esc(plain(R[u].t))}</b><i>→</i></a>`:''})()}
  <section class="band welcome dk"><div class="w"><div><div class="kick">Carta del consejero delegado</div>
  <blockquote class="rv">Estoy convencido de que un buen asesoramiento comienza precisamente ahí: <em>en conocer a cada persona, comprender qué necesita y saber qué quiere conseguir</em></blockquote>
- <div class="sig rv"><img src="${img('bienvenida-autor.jpg')}" alt=""><div><b>Isidro Rubiales</b><small>Consejero delegado · Unicaja</small></div></div>
- <a class="btn" href="#bienvenida">Leer la carta →</a></div><div class="pic rv"><img src="${img('bienvenida-0.jpg')}" alt="Cumbres de montaña al atardecer" loading="lazy"></div></div></section>
+ <div class="sig rv"><img ${src('bienvenida-autor.jpg')} alt=""><div><b>Isidro Rubiales</b><small>Consejero delegado · Unicaja</small></div></div>
+ <a class="btn" href="#bienvenida">Leer la carta →</a></div><div class="pic rv"><img ${src('bienvenida-0.jpg')} alt="Cumbres de montaña al atardecer" loading="lazy"></div></div></section>
  <section class="band nums"><div class="w"><div class="kick">El número en cifras</div><h2>Cuatro datos para <em>entender 2027</em></h2>
  <div class="ngrid anim">${nums.map(([t,p,id,n,d,pr,s])=>`<a href="#${id}"><div class="big">${N(n,d,pr,s)}</div><p>${esc(p)}</p><small>${esc(plain(R[idx(id)].t))} →</small></a>`).join('')}</div></div></section>
  ${cta()}
  <section class="band toc" id="sumario"><div class="w"><div class="intro"><h2>En este número</h2><span class="kick">Once firmas · cinco bloques</span></div>
- ${blocks.map(([b,l])=>`<div class="blk"><header><h3>${b}</h3><span>${l.length} ${l.length>1?'artículos':'artículo'}</span></header><div class="cards">${l.map(([a,i])=>`<a class="card rv" href="#${a.id}"><div class="im"><img src="${img(a.img[0])}" alt="" loading="lazy"><span class="n">${n2(i)}</span></div><h4>${rich(a.t)}</h4><p>${esc(a.au)}</p></a>`).join('')}</div></div>`).join('')}
+ ${blocks.map(([b,l])=>`<div class="blk"><header><h3>${b}</h3><span>${l.length} ${l.length>1?'artículos':'artículo'}</span></header><div class="cards">${l.map(([a,i])=>`<a class="card rv" href="#${a.id}"><div class="im"><img ${src(a.img[0])} alt="" loading="lazy"><span class="n">${n2(i)}</span></div><h4>${rich(a.t)}</h4><p>${esc(a.au)}</p></a>`).join('')}</div></div>`).join('')}
  </div></section>
  <section class="band" style="background:var(--soft)"><div class="w"><div class="kick">Hemeroteca</div><h2 style="font-size:clamp(34px,5vw,60px);margin:12px 0 28px">Todos los <em>números</em></h2>${issuesHTML()}</div></section>`;
 }
@@ -632,7 +637,7 @@ function glosario(){app.innerHTML=`<section class="view"><div class="w"><h1>Glos
 function secciones(){
  app.innerHTML=`<section class="view"><div class="w"><h1>Secciones</h1><p class="hint">${BLOQ.length} secciones · ${R.length} artículos · <a href="#glosario">Glosario</a> · <a href="#numeros">Todos los números</a></p>
  <div class="secs">${BLOQ.map((b,bi)=>{const l=R.map((a,i)=>[a,i]).filter(([a])=>a.sec===b);return`<div class="sc rv ${bi%2?'':'dk2'}"><header><span class="ic">${ico(SECI[b])}</span><div><b>${b}</b><small>${l.length} ${l.length>1?'artículos':'artículo'}</small></div></header>
- ${l.map(([a,i])=>`<a href="#${a.id}"><img src="${img(a.img[0])}" alt="" loading="lazy"><span>${rich(a.t)}<small>${esc(a.au)} · ${mins(a)} min de lectura</small></span><i>→</i></a>`).join('')}</div>`}).join('')}</div></div></section>${cta()}`;
+ ${l.map(([a,i])=>`<a href="#${a.id}"><img ${src(a.img[0])} alt="" loading="lazy"><span>${rich(a.t)}<small>${esc(a.au)} · ${mins(a)} min de lectura</small></span><i>→</i></a>`).join('')}</div>`}).join('')}</div></div></section>${cta()}`;
 }
 /* ---------- BUSCAR ---------- */
 let q='';
@@ -645,7 +650,7 @@ function buscar(){
  const run=()=>{q=inp.value.trim();const k=norm(q);if(k.length<2){out.innerHTML='';return}
   const hits=R.map((a,i)=>{const txt=[plain(a.t),a.au,a.lead,...a.body.map(p=>p.t||(p.items||[]).join(' '))].join(' ');const n=norm(txt);let c=0,pos=n.indexOf(k),first=pos;while(pos>-1){c++;pos=n.indexOf(k,pos+k.length)}return{a,i,c,first,txt}}).filter(h=>h.c).sort((x,y)=>y.c-x.c);
   out.innerHTML=hits.length?hits.map(({a,c,first,txt})=>{const st=Math.max(0,first-70),sn=txt.slice(st,first+k.length+110);const ns=norm(sn),p=ns.indexOf(k);const snip=p<0?esc(sn):esc(sn.slice(0,p))+'<mark>'+esc(sn.slice(p,p+k.length))+'</mark>'+esc(sn.slice(p+k.length));
-   return`<a href="#${a.id}"><img src="${img(a.img[0])}" alt="" loading="lazy"><div><div class="k">${esc(a.ant||a.sec)} · ${c} ${c>1?'coincidencias':'coincidencia'}</div><b>${esc(plain(a.t))}</b><p>${st?'…':''}${snip}…</p></div></a>`}).join(''):`<div class="empty">${ico('search')}<p>No hay resultados para «${esc(q)}».</p></div>`};
+   return`<a href="#${a.id}"><img ${src(a.img[0])} alt="" loading="lazy"><div><div class="k">${esc(a.ant||a.sec)} · ${c} ${c>1?'coincidencias':'coincidencia'}</div><b>${esc(plain(a.t))}</b><p>${st?'…':''}${snip}…</p></div></a>`}).join(''):`<div class="empty">${ico('search')}<p>No hay resultados para «${esc(q)}».</p></div>`};
  inp.addEventListener('input',run);
  $$('.chips button').forEach(b=>b.addEventListener('click',()=>{inp.value=b.textContent;run();inp.focus()}));
  run();if(matchMedia('(min-width:900px)').matches)inp.focus();
@@ -654,7 +659,7 @@ function buscar(){
 function guardados(){
  const l=saved.map(idx).filter(i=>i>-1);
  app.innerHTML=`<section class="view"><div class="w"><h1>Guardados</h1><p class="hint">Los artículos que guardas se quedan en este dispositivo.</p>
- ${l.length?`<div class="res">${l.map(i=>{const a=R[i];return`<a href="#${a.id}"><img src="${img(a.img[0])}" alt="" loading="lazy"><div><div class="k">${esc(a.ant||a.sec)} · ${mins(a)} min</div><b>${esc(plain(a.t))}</b><p>${esc(a.au)}</p></div></a>`}).join('')}</div>`
+ ${l.length?`<div class="res">${l.map(i=>{const a=R[i];return`<a href="#${a.id}"><img ${src(a.img[0])} alt="" loading="lazy"><div><div class="k">${esc(a.ant||a.sec)} · ${mins(a)} min</div><b>${esc(plain(a.t))}</b><p>${esc(a.au)}</p></div></a>`}).join('')}</div>`
  :`<div class="empty">${ico('mark')}<p>Aún no has guardado ningún artículo. Pulsa <b>Guardar</b> en cualquier artículo para leerlo después.</p><a class="btn" href="#secciones" style="color:var(--ink)">Ver secciones</a></div>`}</div></section>`;
 }
 
@@ -680,27 +685,27 @@ function article(i){
   pl.filter(([f,s,m])=>(!m)&&t.includes(s)&&!used.has(f)).forEach(([f])=>{used.add(f);html.push(F[f]())});
   pl.filter(([f,s,m])=>m==='after2'&&!used.has(f)&&k>0&&(B[k-1].t||'').includes(s)).forEach(([f])=>{used.add(f);html.push(F[f]())});
   if(lastOfPg[p.pg]===k&&qByPg[p.pg]){qByPg[p.pg].forEach(q=>html.push(`<div class="pq"><div class="w">${fanArt('#E6F0A3','#B1C9D8')}<blockquote>${esc(q.t)}</blockquote><cite>${esc(a.au)}</cite></div></div>`));delete qByPg[p.pg]}
-  const ii=imgAt.indexOf(k+1);if(ii>-1&&k+1<nb&&B[k+1].k!=='h'||ii>-1&&B[k+1]?.k==='h')html.push(`<figure class="fp ${ii%2?'':'c'}" style="margin-inline:calc(50% - 50vw)"><img src="${img(extra[ii])}" alt="${esc(altOf(extra[ii]))}" loading="lazy"></figure>`);
+  const ii=imgAt.indexOf(k+1);if(ii>-1&&k+1<nb&&B[k+1].k!=='h'||ii>-1&&B[k+1]?.k==='h')html.push(`<figure class="fp ${ii%2?'':'c'}" style="margin-inline:calc(50% - 50vw)"><img ${src(extra[ii])} alt="${esc(altOf(extra[ii]))}" loading="lazy"></figure>`);
  });
  pl.filter(([f])=>!used.has(f)).forEach(([f])=>html.push(F[f]()));
  Object.values(qByPg).flat().forEach(q=>html.push(`<div class="pq"><div class="w"><blockquote>${esc(q.t)}</blockquote></div></div>`));
  app.innerHTML=`<article>
  <section class="hero"><div class="txt"><div class="sec"><i>${n2(i)}</i>${esc(a.ant||a.sec)}</div><h1>${rich(a.t)}</h1>
  <div class="meta2"><span>${mins(a)} min de lectura</span></div>
- <div class="by"><img src="${img(a.id+'-autor.jpg')}" alt=""><div><b>${esc(a.au)}</b><span>${esc(a.ca)}</span></div></div>
+ <div class="by"><img ${src(a.id+'-autor.jpg')} alt=""><div><b>${esc(a.au)}</b><span>${esc(a.ca)}</span></div></div>
  <div class="acts" role="toolbar" aria-label="Acciones del artículo">
  <button id="a-play" type="button">${ico('play')}<span>Escuchar</span></button>
  <button id="a-save" type="button" class="${isSaved(a.id)?'on':''}">${ico('mark')}<span>${isSaved(a.id)?'Guardado':'Guardar'}</span></button>
  <button id="a-share" type="button">${ico('share')}<span>Compartir</span></button>
  <button id="a-fs" type="button"><b class="aa">Aa</b><span>Lectura</span></button>
  <button id="a-toc" type="button">${ico('list')}<span>Índice</span></button></div></div>
- <div class="pic"><img src="${img(a.img[0])}" alt="${esc(altOf(a.img[0]))}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 A92 92 0 0 1 92 100"/><path d="M0 40 A60 60 0 0 1 60 100"/></svg></div></section>
+ <div class="pic"><img ${src(a.img[0])} alt="${esc(altOf(a.img[0]))}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 A92 92 0 0 1 92 100"/><path d="M0 40 A60 60 0 0 1 60 100"/></svg></div></section>
  <section class="lead"><div class="w">${a.leadh?`<h2>${esc(a.leadh)}</h2>`:''}<p class="${a.leadq?'q':''} rv">${esc(a.lead)}</p></div></section>
  <div class="body">${html.join('')}
  ${cta()}
- <div class="by" style="color:var(--ink);border-top:1px solid var(--line);padding-top:28px;margin-top:48px"><img src="${img(a.id+'-autor.jpg')}" alt=""><div><b>${esc(a.au)}</b><span>${esc(a.ca)}</span></div></div>
+ <div class="by" style="color:var(--ink);border-top:1px solid var(--line);padding-top:28px;margin-top:48px"><img ${src(a.id+'-autor.jpg')} alt=""><div><b>${esc(a.au)}</b><span>${esc(a.ca)}</span></div></div>
  <nav class="pager"><a href="#${pv.id}">← ${esc(plain(pv.t)).slice(0,42)}…</a><a href="#secciones">Todas las secciones</a></nav></div>
- <a class="next" href="#${nx.id}"><div class="t"><span>${i===R.length-1?'Volver al inicio del número':'Siguiente · '+n2((i+1)%R.length)}</span><h2>${rich(nx.t)}</h2><p>${esc(nx.au)}</p><i>Seguir leyendo →</i></div><div class="im"><img src="${img(nx.img[0])}" alt="" loading="lazy"></div></a></article>`;
+ <a class="next" href="#${nx.id}"><div class="t"><span>${i===R.length-1?'Volver al inicio del número':'Siguiente · '+n2((i+1)%R.length)}</span><h2>${rich(nx.t)}</h2><p>${esc(nx.au)}</p><i>Seguir leyendo →</i></div><div class="im"><img ${src(nx.img[0])} alt="" loading="lazy"></div></a></article>`;
  // los bloques de texto entre gráficos van dentro de .body; los .fig y .pq rompen la columna
  $$('.body .pq,.body .fp').forEach(el=>el.style.marginInline='calc(50% - 50vw)');
  store.set('ultimo',a.id);

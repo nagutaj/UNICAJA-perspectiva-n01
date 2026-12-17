@@ -9,8 +9,10 @@ Contenido
 - bienvenida.html, salud.html… una página por artículo: es la dirección que se comparte
                        (/salud, /eeuu…) y la que da a WhatsApp o al correo la foto y el título
 - og/ ............... imágenes de vista previa al compartir (1200 × 630 px)
-- img/ .............. fotografías, retratos y logo oficial
-- pdf/ .............. edición impresa en PDF (PROVISIONAL: sustituir por el PDF final para web)
+- img/ .............. fotografías en alta (1920 px) y versión ligera para móvil (-m),
+                       retratos de los autores y logo oficial
+- fonts/ ............ tipografía Manrope (licencia OFL), alojada en la propia web
+- pdf/ .............. edición impresa en PDF (PDF interactivo de la maqueta, 72 págs.)
 - revista.json ...... copia de seguridad de los textos
 - vercel.json ....... direcciones limpias (/salud) y caché de imágenes en Vercel
 
@@ -29,6 +31,6 @@ Ajustes (al principio del código de index.html, bloque «CONFIGURACIÓN»)
 
 Glosario: definiciones orientativas de la redacción, pendientes de validar por Unicaja.
 
-Recursos externos: solo la tipografía Manrope desde Google Fonts.
+Recursos externos: ninguno. La tipografía va incluida, así que no se envía ningún dato a terceros.
 
 Producción: Editorial MIC
