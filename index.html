@@ -713,15 +713,15 @@ function article(i){
    .flatMap(t=>t.match(/[^.!?…]+[.!?…»"]*\s*/g)||[t]).map(t=>t.trim()).filter(Boolean);
   // frases de menos de 220 caracteres: Chrome corta las locuciones largas
   const chunks=[];parts.forEach(t=>{while(t.length>220){const c=t.lastIndexOf(',',220);const k=c>60?c+1:220;chunks.push(t.slice(0,k));t=t.slice(k).trim()}if(t)chunks.push(t)});
-  ss.cancel();reader.on=true;reader.i=0;reader.started=false;setPlay(true);
+  if(ss.speaking||ss.pending)ss.cancel();try{ss.resume()}catch(_){}reader.on=true;reader.i=0;reader.started=false;setPlay(true);
   const voice=()=>{const vs=ss.getVoices();const p=vs.find(v=>v.name===vozPref);if(p)return p;return vs.find(v=>v.lang==='es-ES'&&/m[oó]nica|jorge|google/i.test(v.name))||vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))};
   const next=()=>{if(!reader.on)return;if(reader.i>=chunks.length){reader.on=false;setPlay(false);return}
    const u=new SpeechSynthesisUtterance(chunks[reader.i++]);u.lang='es-ES';const v=voice();if(v)u.voice=v;u.rate=velPref;
    u.onstart=()=>{reader.started=true};u.onend=next;
-   u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;reader.on=false;setPlay(false);toast('Este navegador no permite la lectura en voz alta')};
+   u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;if(!reader.started&&e.error==='not-allowed'){reader.on=false;setPlay(false);toast('Toca de nuevo «Escuchar» para empezar');return}reader.on=false;setPlay(false);toast('Este navegador no permite la lectura en voz alta')};
    ss.speak(u)};
   next();
-  setTimeout(()=>{if(reader.on&&!reader.started&&!ss.speaking){reader.on=false;ss.cancel();setPlay(false);toast('No se ha podido iniciar la voz. Prueba en Chrome o Safari, fuera de la vista previa')}},2500);
+  setTimeout(()=>{if(reader.on&&!reader.started&&!ss.speaking&&!ss.pending)toast('Si no oyes nada, sube el volumen y quita el modo silencio')},6000);
  });
  $('#a-save').addEventListener('click',()=>toggleSave(a.id));
  $('#a-share').addEventListener('click',async()=>{const url=shareURL(a.id),data={title:plain(a.t)+' · Perspectiva',text:plain(a.t),url};
@@ -746,7 +746,7 @@ function ajustes(){
  $('#sheet').hidden=false;
 }
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
-const probar=()=>{try{const ss=speechSynthesis;ss.cancel();reader.on=false;setPlay(false);const u=new SpeechSynthesisUtterance('Bienvenido a Perspectiva, la revista de Unicaja Banca Privada.');u.lang='es-ES';const v=ss.getVoices().find(v=>v.name===vozPref)||esVoices()[0];if(v)u.voice=v;u.rate=velPref;u.onerror=ev=>{if(ev.error!=='interrupted'&&ev.error!=='canceled')toast('Este navegador no permite la lectura en voz alta')};ss.speak(u)}catch(_){toast('Este navegador no permite la lectura en voz alta')}};
+const probar=()=>{try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();try{ss.resume()}catch(_){}reader.on=false;setPlay(false);const u=new SpeechSynthesisUtterance('Bienvenido a Perspectiva, la revista de Unicaja Banca Privada.');u.lang='es-ES';const v=ss.getVoices().find(v=>v.name===vozPref)||esVoices()[0];if(v)u.voice=v;u.rate=velPref;u.onerror=ev=>{if(ev.error!=='interrupted'&&ev.error!=='canceled')toast('Este navegador no permite la lectura en voz alta')};ss.speak(u)}catch(_){toast('Este navegador no permite la lectura en voz alta')}};
 const setPlay=on=>{const b=$('#a-play');if(!b)return;b.classList.toggle('on',on);b.innerHTML=ico(on?'pause':'play')+`<span>${on?'Parar':'Escuchar'}</span>`};
 const syncSave=id=>{const b=$('#a-save');if(b){b.classList.toggle('on',isSaved(id));b.querySelector('span').textContent=isSaved(id)?'Guardado':'Guardar'}$('#savetop').classList.toggle('on',isSaved(id))};
 
